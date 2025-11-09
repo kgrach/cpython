@@ -1,0 +1,52 @@
+{
+    // See https://go.microsoft.com/fwlink/?LinkId=733558
+    // for the documentation about the tasks.json format
+    "version": "2.0.0",
+    "tasks": [
+        {
+            //https://devguide.python.org/getting-started/setup-building/#install-dependencies
+            "label": "Install Deps",
+            "type": "shell",
+            "command" : [
+                "apt install -y build-essential gdb lcov pkg-config libbz2-dev libffi-dev libgdbm-dev", 
+                    "libgdbm-compat-dev liblzma-dev libncurses-dev libreadline-dev",
+                    "libsqlite3-dev libssl-dev lzma lzma-dev tk-dev uuid-dev libzstd-dev",
+                    "inetutils-inetd"
+            ]
+        },
+        {
+            "label": "Configure",
+            "type": "shell",
+            "command": [
+                "./configure --with-pydebug --prefix=/opt/python314 "
+            ]
+        },
+        {
+            "label": "Build",
+            "type": "shell",
+            "command": [
+                "make -s -j $(nproc)"
+            ]
+        },
+        {
+            "label": "Install",
+            "type": "shell",
+            "command": [
+                "make install"
+            ]
+        },
+        {
+            "label": "Clean",
+            "type": "shell",
+            "command": [
+                "make clean"
+            ]
+        },
+        {
+            "label": "Configure, Build, Install",
+            "type": "shell",
+            "dependsOrder": "sequence",
+            "dependsOn": ["Configure", "Build", "Install"]
+        }
+    ]
+}
